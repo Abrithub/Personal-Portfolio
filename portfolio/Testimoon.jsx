@@ -53,7 +53,7 @@ const getIconComponent = (iconName) => {
 };
 
 const Testimoon = () => {
-  const [activeTab, setActiveTab] = useState('all');
+  const [activeTab, setActiveTab] = useState('backend');
   const filteredSkills = activeTab === 'all' ? SKILLS : SKILLS.filter(s => s.type === activeTab);
 
   return (
