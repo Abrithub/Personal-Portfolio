@@ -2,208 +2,215 @@ import { FaTelegram } from "react-icons/fa6";
 import { FaSquareGithub } from "react-icons/fa6";
 import { FaTwitter } from "react-icons/fa6";
 import { FaLinkedin } from "react-icons/fa";
-import { FaFacebook } from "react-icons/fa6";
 import { FaInstagram } from "react-icons/fa6";
 import { FaWhatsapp } from "react-icons/fa6";
 import { FaEnvelope } from "react-icons/fa6";
-import { MdEmail } from "react-icons/md";
+
 export const STATS = [
-  { id: '01', count: '1+', label: 'Year of experience' },
+  { id: '01', count: '2+', label: 'Year of experience' },
   { id: '02', count: '5+', label: 'Certificate Earned' },
   { id: '03', count: '10+', label: 'project completed' }
 ];
 
 export const SKILL_TABS = [
-  { id: '01', label: 'All', value: 'all' },
-  { id: '02', label: 'Frontend', value: 'frontend' },
-  { id: '03', label: 'Android apps', value: 'android apps' },
-  { id: '04', label: 'Tools', value: 'tools' },
-  { id: '05', label: 'Skills', value: 'skills' },
-  { id: '06', label: 'Other', value: 'other' },  // Changed 'Other' to lowercase 'other' for consistency
+  { id: '01', label: 'All',        value: 'all'        },
+  { id: '02', label: 'Frontend',   value: 'frontend'   },
+  { id: '03', label: 'Backend',    value: 'backend'    },
+  { id: '04', label: 'Mobile',     value: 'mobile'     },
+  { id: '05', label: 'AI',         value: 'ai'         },
+  { id: '06', label: 'Tools',      value: 'tools'      },
+  { id: '07', label: 'Soft Skills',value: 'softskills' },
 ];
 
 export const SKILLS = [
-
+  // ── Frontend ──────────────────────────────────────────────
   {
-    id: '01',
-    icon: 'html',
-    skill: 'HTML',
-    progress: '99',
-    type: 'frontend',
-    description: 'Proficient in creating semantic HTML5 markup for accessible, well-structured web pages. Experienced in building responsive page layouts and integrating with modern frameworks.'
+    id: '01', icon: 'react', skill: 'React 18', progress: '90', type: 'frontend',
+    description: 'Advanced React — components, hooks, state, props, React Router, protected routes, and role-based redirects.'
   },
   {
-    id: '02',
-    icon: 'css',
-    skill: 'CSS',
-    progress: '43',
-    type: 'frontend',
-    description: 'Skilled in crafting visually appealing interfaces with CSS3 and modern layout techniques. Expertise includes animations, responsive design.'
+    id: '02', icon: 'javascript', skill: 'JavaScript (ES6+)', progress: '85', type: 'frontend',
+    description: 'Strong modern JS — async/await, REST API integration, DOM manipulation, and form handling with validation.'
   },
   {
-    id: '03',
-    icon: 'javascript',
-    skill: 'JavaScript',
-    progress: '65',
-    type: 'frontend',
-    description: /* 'Strong command of modern JavaScript (ES6+) */' for creating interactive web experiences. Experienced with DOM manipulation.'/* , async programming, and API integrations .'*/
+    id: '03', icon: 'tailwind', skill: 'Tailwind CSS', progress: '92', type: 'frontend',
+    description: 'Utility-first responsive design with custom configurations, dark mode, and reusable component styling.'
   },
   {
-    id: '04',
-    icon: 'react',
-    skill: 'React',
-    progress: '60',
-    type: 'frontend',
-    description: 'Proficient in building dynamic single-page applications using React.js and its ecosystem. Experienced with hooks and state management solutions.'
+    id: '04', icon: 'html', skill: 'HTML5 / CSS3', progress: '92', type: 'frontend',
+    description: 'Semantic, accessible markup paired with modern CSS layouts, animations, and responsive design patterns.'
   },
   {
-    id: '05',
-    icon: 'android',
-    skill: 'XML',
-    progress: '80',
-    type: 'android apps',
-    description: 'Proficient in designing responsive Android UIs with XML layouts. Experienced with ConstraintLayout, styles/themes, and Material Design components for optimal user experiences.'
+    id: '05', icon: 'oauth', skill: 'Google OAuth', progress: '76', type: 'frontend',
+    description: 'Social login integration with Google OAuth for secure, seamless user authentication flows.'
   },
   {
-    id: '06',
-    icon: 'tailwind',
-    skill: 'Tailwind CSS',
-    progress: '90',
-    type: 'frontend',
-    description: 'Highly proficient in Tailwind CSS for building responsive, utility-first UIs. Expert in component abstraction with @apply, custom configurations, and dark mode implementation.'
+    id: '05b', icon: 'uiux', skill: 'UI/UX Design', progress: '82', type: 'frontend',
+    description: 'Designing clean, user-friendly interfaces with a focus on layout, color, accessibility, and user flow.'
+  },
+  // ── Backend ───────────────────────────────────────────────
+  {
+    id: '06', icon: 'node', skill: 'Node.js + Express', progress: '88', type: 'backend',
+    description: 'REST API design with Express — middleware, auth guards, error handling, and structured route architecture.'
   },
   {
-    id: '07',
-    icon: 'vscode',
-    skill: 'VS Code',
-    progress: '95',
-    type: 'tools',
-    description: 'Highly proficient with VS Code as primary code editor with customized workflow. Expert in using extensions, debugging tools, and integrated terminal for efficient development.'
+    id: '07', icon: 'mongodb', skill: 'MongoDB + Mongoose', progress: '82', type: 'backend',
+    description: 'Schema design, queries, and relationships in MongoDB using Mongoose for scalable NoSQL data modeling.'
   },
   {
-    id: '08',
-    icon: 'java',
-    skill: 'Java',
-    progress: '55',
-    type: 'other',
-    description: 'Experienced in Java programming with strong understanding of OOP principles and design patterns. Proficient in building console applications and Android apps using Java frameworks.'
+    id: '08', icon: 'mysql', skill: 'MySQL', progress: '70', type: 'backend',
+    description: 'Relational database design with MySQL — tables, joins, queries, and integration with Node.js backends.'
   },
   {
-    id: '09',
-    icon: 'git',
-    skill: 'Version Control (Git/GitHub)',
-    progress: '60',
-    type: 'tools',
-    description: 'Expert in Git workflows including branching strategies, rebasing, and conflict resolution. Proficient in GitHub for CI/CD pipelines, code reviews, and collaborative project management.'
+    id: '09', icon: 'postgres', skill: 'PostgreSQL', progress: '65', type: 'backend',
+    description: 'Structured data storage with PostgreSQL — schema design, SQL queries, and ORM-based integration.'
   },
   {
-    id: '10',
-    icon: 'netbeans',
-    skill: 'NetBeans IDE',
-    progress: '72',
-    type: 'tools',
-    description: 'Proficient in NetBeans for Java application development with expertise in debugging, GUI building and Experienced with its code templates, profiler tools, and Java EE support for enterprise projects.'
-/*  Maven integration */
-  },
-/*   {
-    id: '11',
-    icon: 'figma',
-    skill: 'UI/UX Design (Figma)',
-    progress: '35',
-    type: 'frontend',
-    description: 'Learning UI/UX fundamentals with Figma including wireframing, prototyping, and design systems. Developing skills in creating responsive layouts and component-based designs for web applications.'
-  }, */
-  {
-    id: '12',
-    icon: 'problem-solving',
-    skill: 'Problem Solving',
-    progress: '80',
-    type: 'skills',
-    description: 'Strong analytical and logical thinking skills to break down complex problems and develop efficient solutions.'
+    id: '10', icon: 'jwt', skill: 'Auth & Security', progress: '85', type: 'backend',
+    description: 'JWT auth, bcrypt password hashing, role-based access control, CORS config, and environment variable management.'
   },
   {
-    id: '13',
-    icon: 'communication',
-    skill: 'Communication',
-    progress: '90',
-    type: 'skills',
-    description: 'Excellent verbal and written communication skills, able to clearly articulate technical concepts.'
+    id: '11', icon: 'cloudinary', skill: 'File Uploads & Email', progress: '78', type: 'backend',
+    description: 'Multer + Cloudinary for file/image uploads and Nodemailer for SMTP transactional emails.'
+  },
+  // ── Mobile ────────────────────────────────────────────────
+  {
+    id: '12', icon: 'reactnative', skill: 'React Native + Expo', progress: '72', type: 'mobile',
+    description: 'Cross-platform mobile apps with React Native — screens, navigation, AsyncStorage, Expo AV, and API integration.'
+  },
+  // ── AI ────────────────────────────────────────────────────
+  {
+    id: '13', icon: 'nlp', skill: 'NLP & Naive Bayes', progress: '65', type: 'ai',
+    description: 'Built a custom Naive Bayes classifier for text classification, urgency scoring, and keyword-based crisis detection.'
   },
   {
-    id: '14',
-    icon: 'collaboration',
-    skill: 'Collaboration',
-    progress: '85',
-    type: 'skills',
-    description: 'Proven ability to work effectively in team environments, contributing ideas while being open to feedback.'
-  }
+    id: '14', icon: 'python', skill: 'Python', progress: '45', type: 'ai',
+    description: 'Foundational Python programming — scripting, data structures, and basic ML/NLP model building.'
+  },
+  // ── Tools ─────────────────────────────────────────────────
+  {
+    id: '15', icon: 'git', skill: 'Git + GitHub', progress: '80', type: 'tools',
+    description: 'Commits, branching, force push, history rewrite, and large file handling with Git and GitHub.'
+  },
+  {
+    id: '16', icon: 'deploy', skill: 'Deployment', progress: '78', type: 'tools',
+    description: 'Frontend on Vercel, backend on Render, database on Railway — full-stack deployment with environment config.'
+  },
+  {
+    id: '17', icon: 'vite', skill: 'Vite + VS Code', progress: '90', type: 'tools',
+    description: 'Fast dev builds with Vite and an optimized VS Code workflow with debugging and extensions.'
+  },
+  {
+    id: '17b', icon: 'figma', skill: 'Figma', progress: '78', type: 'tools',
+    description: 'Wireframing, prototyping, and designing responsive UI layouts and component systems in Figma.'
+  },
+  // ── Soft Skills ───────────────────────────────────────────
+  {
+    id: '18', icon: 'problem-solving', skill: 'Problem Solving', progress: '85', type: 'softskills',
+    description: 'Strong analytical thinking to break down complex problems and develop efficient, clean solutions.'
+  },
+  {
+    id: '19', icon: 'communication', skill: 'Communication', progress: '88', type: 'softskills',
+    description: 'Clear verbal and written communication skills for articulating technical concepts to any audience.'
+  },
+  {
+    id: '20', icon: 'collaboration', skill: 'Collaboration', progress: '90', type: 'softskills',
+    description: 'Effective team player — leads and contributes across frontend, backend, and mobile workstreams.'
+  },
+  {
+    id: '21', icon: 'leadership', skill: 'Team Leadership', progress: '82', type: 'softskills',
+    description: 'Led a full development team through design, backend, AI, and mobile workstreams on SafeSpeak.'
+  },
+  {
+    id: '22', icon: 'creativity', skill: 'Creativity & Design', progress: '85', type: 'softskills',
+    description: 'UI/UX design skills with a sharp eye for layout, color, and user-friendly interface design.'
+  },
 ];
-
 
 export const ABOUT_ME = {
-  content: "I'm passionate frontend Developer with strong foundation in building responsive,user-friendly applications. with good eye of design and performance, I specialize in  crafting seamless digital experiences using modern technology using react.js,javascript,and tailwindCSS.My goal is bridge the gap between aesthrtics and functionality,ensuring every project i work on is both visually and highly performant.\n \n \n My Journey in web development started with simple curisity-how does the web work? Fast Forward to today. I have built dynamic applications. collabroated with teams and add my skills in frontend development, i love tackling challenges,optmization user experiences and bringing creative ideas to life through code. let built something together!. "
-}
+  content: "I'm a passionate Full-Stack & AI-integrated Developer with a strong foundation in building scalable, responsive, and intelligent applications. With a sharp eye for design and performance, I specialize in crafting seamless digital experiences using React, Node.js, MongoDB, and AI APIs like Groq and Google Gemini.\n\nMy goal is to bridge the gap between powerful backend logic and beautiful frontend interfaces — ensuring every product I build is fast, secure, and user-centric.\n\nMy journey started with a simple curiosity about how the web works. Today, I build full-stack platforms with real-time features, role-based auth, AI chat integration, mobile apps with React Native, and deploy them end-to-end. I love tackling complex problems, optimizing user experiences, and bringing creative ideas to life through clean, maintainable code. Let's build something great together."
+};
 
 export const SOCIAL_LINKS = [
-  { id: '01', icon: FaSquareGithub, link: 'https://github.com/Abrithub', name: 'GitHub' },
-  { id: '02', icon: FaTwitter, link: 'https://twitter.com/yourusername', name: 'Twitter' },
-  { id: '03', icon: FaLinkedin, link: 'https://www.linkedin.com/in/abraham-berhanu-7b4a883158', name: 'LinkedIn' },
-  { id: '04', icon: FaFacebook, link: 'https://facebook.com/yourusername', name: 'Facebook' },
-  { id: '05', icon: FaInstagram, link: 'https://www.instagram.com/lolirick1', name: 'Instagram' },
-  { id: '06', icon: FaWhatsapp, link: 'https://wa.me/+251965485715', name: 'WhatsApp' },
-  { id: '07', icon: FaEnvelope, link: 'mailto:abbetterment@gmail.com', name: 'Email' },
-  { id: '08', icon: FaTelegram, link: 'https://t.me/ForBetterment', name: 'Telegram' },
+  { id: '01', icon: FaSquareGithub, link: 'https://github.com/Abrithub',                                   name: 'GitHub'    },
+  { id: '02', icon: FaTwitter,      link: 'https://twitter.com/yourusername',                               name: 'Twitter'   },
+  { id: '03', icon: FaLinkedin,     link: 'https://www.linkedin.com/in/abraham-berhanu-7b4a883158',         name: 'LinkedIn'  },
+  { id: '04', icon: FaInstagram,    link: 'https://www.instagram.com/lolirick1',                            name: 'Instagram' },
+  { id: '05', icon: FaWhatsapp,     link: 'https://wa.me/251965485715',                                     name: 'WhatsApp'  },
+  { id: '06', icon: FaEnvelope,     link: 'mailto:abbetterment@gmail.com',                                  name: 'Email'     },
+  { id: '07', icon: FaTelegram,     link: 'https://t.me/ForBetterment',                                     name: 'Telegram'  },
 ];
 
+// imageType: 'url' = real image, 'screenshot' = live site iframe, 'illustration' = animated SVG card
 export const PROJECTS = [
   {
     id: '01',
-    title: 'Personal Portfolio',
-    description: 'A modern, responsive portfolio website built with React and Tailwind CSS.',
-    image: 'src/images/Screenshot (718).png',
-    link: 'https://yourportfolio.com',
-    github: 'https://github.com/yourusername/portfolio'
+    title: 'SafeSpeak',
+    description: 'A full-stack crisis reporting platform with real-time updates, AI chat, role-based access, and multilingual support.',
+    imageType: 'screenshot',
+    image: 'https://safe-speak-csqk.vercel.app/',
+    tags: ['React', 'Node.js', 'MongoDB', 'Socket.io', 'AI'],
+    link: 'https://safe-speak-csqk.vercel.app/',
+    github: 'https://github.com/Abrithub',
   },
- /*  {
+  {
     id: '02',
-    title: 'Weather App',
-    description: 'A weather forecast app using OpenWeatherMap API and React.',
-    image: 'src/images/dow).jpg',
-    link: 'https://yourweatherapp.com',
-    github: 'https://github.com/yourusername/weather-app'
-  }, */
-
- 
+    title: 'Green House Café',
+    description: 'A restaurant web app with table-based ordering, menu browser, and smooth customer experience.',
+    imageType: 'screenshot',
+    image: 'https://green-house-cafe.vercel.app/',
+    tags: ['React', 'Tailwind CSS', 'REST API'],
+    link: 'https://green-house-cafe.vercel.app/?table=7',
+    github: 'https://github.com/Abrithub',
+  },
+  {
+    id: '03',
+    title: 'Black & Brown Coffee',
+    description: 'A stylish coffee shop web app with menu, ordering, promotions, and a fully responsive layout.',
+    imageType: 'screenshot',
+    image: 'https://black-and-brown-coffee-shop.vercel.app/',
+    tags: ['React', 'Tailwind CSS'],
+    link: 'https://black-and-brown-coffee-shop.vercel.app/',
+    github: 'https://github.com/Abrithub',
+  },
   {
     id: '04',
-    title: 'Book Store',
-    description: 'A desktop application for managing a bookstore, built using Java.',
-    image: 'src/images/download.jpg',
-    link: '#',
-    github:'https://github.com/Abrithub/Java-project'
+    title: 'Visit Jimma',
+    description: 'A travel guide web app showcasing the culture, places, and experiences of Jimma city.',
+    imageType: 'screenshot',
+    image: 'https://visit-jimma.vercel.app/',
+    tags: ['React', 'Tailwind CSS'],
+    link: 'https://visit-jimma.vercel.app/',
+    github: 'https://github.com/Abrithub',
   },
   {
     id: '05',
-    title: 'Calculator android app',
-    description: 'A calculator app designed with XML layouts and Java for Android.',
-    image: 'src/images/photo_2025-06-30_23-39-28.jpg',
+    title: 'Personal Finance Manager',
+    description: 'A JavaFX desktop app to track income & expenses, set monthly budgets by category, and visualize spending with charts. Features SHA-256 password hashing and local data persistence.',
+    imageType: 'illustration',
+    image: null,
+    tags: ['JavaFX', 'Java', 'SHA-256', 'Charts', 'SQLite'],
     link: '#',
-    github: 'https://github.com/Abrithub/Android-calculator-App'
+    github: 'https://github.com/Abrithub/Personal-Finance-Manager',
   },
   {
     id: '06',
-    title: 'Visit Jimma',
-    description: 'A travel guide web app for Jimma, built with React and Tailwind CSS.',
-    image: 'src/images/images (13).jpg',
+    title: 'Book Store',
+    description: 'A desktop Java application for managing a bookstore — inventory, search, and billing built with Java Swing.',
+    imageType: 'url',
+    image: 'src/images/download.jpg',
+    tags: ['Java', 'NetBeans'],
     link: '#',
-    github: 'https://github.com/yourusername/visit-jimma'
+    github: 'https://github.com/Abrithub/Java-project',
   },
   {
     id: '07',
-    title: ' Quote Generator',
-    description: 'A quote generator app inspired by my grandpa, built with React and Tailwind CSS.',
-    image: 'src/images/Screenshot (717).png',
+    title: 'Calculator (Android)',
+    description: 'A native Android calculator app with XML layouts, clean UI, and standard arithmetic operations.',
+    imageType: 'url',
+    image: 'src/images/photo_2025-06-30_23-39-28.jpg',
+    tags: ['Java', 'Android', 'XML'],
     link: '#',
-    github: 'https://github.com/Abrithub/-Quote-Generator-'
-  }
+    github: 'https://github.com/Abrithub/Android-calculator-App',
+  },
 ];

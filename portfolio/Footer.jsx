@@ -7,7 +7,7 @@ const Footer = () => {
   return (
     <footer className="bg-gray-800 text-white py-12">
       <div className="container mx-auto px-4 text-center">
-        <div className="flex justify-center gap-8 mb-6">
+        <div className="flex flex-wrap justify-center gap-4 md:gap-8 mb-6">
           {SOCIAL_LINKS.map(social => {
             const IconComponent = social.icon;
             return (
