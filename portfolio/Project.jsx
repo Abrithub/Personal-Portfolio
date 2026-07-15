@@ -75,7 +75,47 @@ const FinanceIllustration = () => (
   </div>
 );
 
-/* ── Live site iframe preview ── */
+/* ── Animated illustration for Calculator ── */
+const CalcIllustration = () => (
+  <div className="w-full h-full bg-gradient-to-br from-gray-900 via-gray-800 to-slate-900 flex flex-col items-center justify-center gap-2 relative overflow-hidden">
+    <style>{`
+      @keyframes calcPress { 0%,100%{transform:scale(1)} 50%{transform:scale(0.92)} }
+      .btn-press { animation: calcPress 1.5s ease-in-out infinite; }
+      .btn-press-2 { animation: calcPress 1.5s ease-in-out infinite 0.3s; }
+      .btn-press-3 { animation: calcPress 1.5s ease-in-out infinite 0.6s; }
+    `}</style>
+
+    {/* Screen */}
+    <div className="w-36 bg-gray-950 rounded-xl px-4 py-3 mb-1 border border-gray-700">
+      <p className="text-gray-400 text-[10px] text-right">2 + 3 =</p>
+      <p className="text-green-400 text-2xl font-bold text-right tracking-wider">5</p>
+    </div>
+
+    {/* Keypad */}
+    <div className="grid grid-cols-4 gap-1.5 w-36">
+      {['C','±','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','+','='].map((k, i) => (
+        <div
+          key={i}
+          className={`
+            flex items-center justify-center rounded-lg text-xs font-bold h-7
+            ${k === '=' ? 'bg-green-500 text-white col-span-1' : ''}
+            ${['÷','×','−','+'].includes(k) ? 'bg-orange-500 text-white' : ''}
+            ${['C','±','%'].includes(k) ? 'bg-gray-600 text-white' : ''}
+            ${!['=','÷','×','−','+','C','±','%'].includes(k) ? 'bg-gray-700 text-gray-100' : ''}
+            ${i % 3 === 0 ? 'btn-press' : i % 3 === 1 ? 'btn-press-2' : 'btn-press-3'}
+          `}
+        >
+          {k}
+        </div>
+      ))}
+    </div>
+
+    {/* Android label */}
+    <div className="absolute bottom-3 flex items-center gap-1 opacity-50">
+      <span className="text-green-400 text-[10px] font-semibold">Android · Java · XML</span>
+    </div>
+  </div>
+);
 const SitePreview = ({ url, title }) => (
   <div className="w-full h-full relative overflow-hidden bg-gray-100">
     <iframe
@@ -93,12 +133,9 @@ const SitePreview = ({ url, title }) => (
 
 /* ── Decides which image type to render ── */
 const CardImage = ({ project }) => {
-  if (project.imageType === 'illustration') {
-    return <FinanceIllustration />;
-  }
-  if (project.imageType === 'screenshot') {
-    return <SitePreview url={project.image} title={project.title} />;
-  }
+  if (project.imageType === 'illustration') return <FinanceIllustration />;
+  if (project.imageType === 'illustration-calc') return <CalcIllustration />;
+  if (project.imageType === 'screenshot') return <SitePreview url={project.image} title={project.title} />;
   // local file image
   return (
     <img
