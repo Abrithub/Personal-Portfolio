@@ -28,7 +28,7 @@ const Navbar = () => {
         <div className='flex items-center ml-2'>
           <img
             className='h-20 w-36 cursor-pointer'
-            src='src/images/logo-transparent-svg.svg'
+            src='/images/logo-transparent-svg.svg'
             alt='Logo'
             onClick={() => {
               window.scrollTo({ top: 0, behavior: 'smooth' });

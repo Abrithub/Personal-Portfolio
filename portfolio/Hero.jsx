@@ -83,7 +83,7 @@ const Hero = () => {
           <div className='w-full h-full rounded-2xl p-[3px] bg-gradient-to-br from-green-400 via-teal-300 to-blue-400 shadow-2xl'>
             <img
               className='w-full h-full object-cover rounded-2xl'
-              src='src/images/photo_2025-06-22_23-58-53.jpg'
+              src='/images/photo_2025-06-22_23-58-53.jpg'
               alt='Abraham Berhanu'
               style={{ objectPosition: 'center 30%' }}
             />

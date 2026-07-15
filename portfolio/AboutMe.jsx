@@ -20,7 +20,7 @@ const AboutMe = () => {
         <div className='flex-shrink-0 flex justify-center w-full lg:w-auto'>
           <img
             className='w-48 h-60 sm:w-64 sm:h-80 lg:w-80 lg:h-96 object-cover rounded-2xl shadow-lg'
-            src='src/images/abr.jpg'
+            src='/images/abr.jpg'
             alt='Abraham Berhanu'
           />
         </div>
