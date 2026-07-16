@@ -27,7 +27,7 @@ const AboutMe = () => {
 
         {/* Content */}
         <div className='flex-1 text-center lg:text-left'>
-          <h4 className='section-title mb-4'>About Me</h4>
+          <h4 className='section-title text-center mb-4'>About Me</h4>
           <p className='text-sm leading-7 whitespace-pre-line text-gray-700'>{ABOUT_ME.content}</p>
 
           {/* Social Icons */}
