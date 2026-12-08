@@ -1,29 +1,20 @@
-// SkillCarts.jsx (No changes needed)
+// SkillCarts.jsx - Clean card without progress bars
 import React from 'react';
 
-const SkillCarts = ({ icon, skillName, description, progress }) => {
+const SkillCarts = ({ icon, skillName, description }) => {
   return (
-    <div className='bg-white rounded-2xl border border-gray-200 p-4 shadow-sm hover:shadow-md transition-shadow'>
-      <div className='flex gap-3'>
-        <div className='flex items-center'>
+    <div className='bg-white rounded-2xl border border-gray-200 p-5 shadow-sm hover:shadow-md transition-shadow'>
+      <div className='flex gap-3 items-start'>
+        <div className='flex items-center mt-1'>
           {icon}
         </div>
         <div className='flex-1'>
-          <div className='flex items-center justify-between'>
-            <p className='text-sm font-medium text-black'>{skillName}</p>
-            <p className='text-xs font-medium text-blue-600'>{progress}%</p>
-          </div>
-          <div className='w-full bg-gray-200 rounded-full h-2 mt-2'>
-            <div 
-              className='bg-blue-600 h-2 rounded-full' 
-              style={{ width: `${progress}%` }}
-            />
-          </div>
+          <p className='text-base font-semibold text-black mb-2'>{skillName}</p>
+          <p className='text-xs text-gray-600 leading-5'>
+            {description}
+          </p>
         </div>
       </div>
-      <p className='text-xs text-gray-600 text-justify leading-5 mt-3'>
-        {description}
-      </p>
     </div>
   );
 }

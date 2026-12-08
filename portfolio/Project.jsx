@@ -1,283 +1,627 @@
-import React, { useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { PROJECTS } from './src/data';
-import { FaGithub, FaExternalLinkAlt, FaWallet, FaChartLine, FaPiggyBank, FaArrowUp, FaArrowDown } from 'react-icons/fa';
-
-const ArrowLeft = () => (
-  <svg width="22" height="22" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-    <path d="M15 18l-6-6 6-6" />
-  </svg>
-);
-const ArrowRight = () => (
-  <svg width="22" height="22" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-    <path d="M9 6l6 6-6 6" />
-  </svg>
-);
-
-/* ── Animated illustration for Personal Finance Manager ── */
-const FinanceIllustration = () => (
-  <div className="w-full h-full bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 flex flex-col items-center justify-center gap-3 relative overflow-hidden">
-    <style>{`
-      @keyframes rise { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(1.25)} }
-      @keyframes pulse-slow { 0%,100%{opacity:1} 50%{opacity:0.5} }
-      @keyframes float-coin { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
-      .bar1{animation:rise 1.8s ease-in-out infinite;}
-      .bar2{animation:rise 1.8s ease-in-out infinite 0.3s;}
-      .bar3{animation:rise 1.8s ease-in-out infinite 0.6s;}
-      .bar4{animation:rise 1.8s ease-in-out infinite 0.9s;}
-      .coin{animation:float-coin 2s ease-in-out infinite;}
-      .glow{animation:pulse-slow 2s ease-in-out infinite;}
-    `}</style>
-
-    {/* Glow bg circle */}
-    <div className="absolute w-32 h-32 rounded-full bg-emerald-400 opacity-10 glow" />
-
-    {/* Top: wallet + amount */}
-    <div className="coin flex items-center gap-2 z-10">
-      <div className="w-10 h-10 rounded-full bg-yellow-400 flex items-center justify-center shadow-lg">
-        <FaWallet className="text-emerald-900 w-5 h-5" />
-      </div>
-      <div>
-        <p className="text-white text-xs font-semibold leading-tight">Balance</p>
-        <p className="text-yellow-300 text-sm font-bold">$12,450.00</p>
-      </div>
-    </div>
-
-    {/* Bar chart */}
-    <div className="flex items-end gap-2 h-12 z-10">
-      {[40, 65, 50, 80, 55, 90, 70].map((h, i) => (
-        <div
-          key={i}
-          className={`w-4 rounded-t-sm bg-emerald-400 bar${(i % 4) + 1}`}
-          style={{ height: `${h}%`, transformOrigin: 'bottom' }}
-        />
-      ))}
-    </div>
-
-    {/* Bottom: income / expense row */}
-    <div className="flex gap-4 z-10">
-      <div className="flex items-center gap-1.5 bg-white/10 rounded-lg px-3 py-1.5">
-        <FaArrowDown className="text-green-400 w-3 h-3" />
-        <span className="text-white text-[11px] font-medium">Income</span>
-        <span className="text-green-300 text-[11px] font-bold">$3,200</span>
-      </div>
-      <div className="flex items-center gap-1.5 bg-white/10 rounded-lg px-3 py-1.5">
-        <FaArrowUp className="text-red-400 w-3 h-3" />
-        <span className="text-white text-[11px] font-medium">Expense</span>
-        <span className="text-red-300 text-[11px] font-bold">$1,840</span>
-      </div>
-    </div>
-
-    {/* Savings pill */}
-    <div className="flex items-center gap-1.5 bg-yellow-400/20 border border-yellow-400/40 rounded-full px-3 py-1 z-10">
-      <FaPiggyBank className="text-yellow-300 w-3.5 h-3.5" />
-      <span className="text-yellow-200 text-[11px] font-semibold">Savings goal: 68%</span>
-    </div>
-  </div>
-);
-
-/* ── Animated illustration for Calculator ── */
-const CalcIllustration = () => (
-  <div className="w-full h-full bg-gradient-to-br from-gray-900 via-gray-800 to-slate-900 flex flex-col items-center justify-center gap-2 relative overflow-hidden">
-    <style>{`
-      @keyframes calcPress { 0%,100%{transform:scale(1)} 50%{transform:scale(0.92)} }
-      .btn-press { animation: calcPress 1.5s ease-in-out infinite; }
-      .btn-press-2 { animation: calcPress 1.5s ease-in-out infinite 0.3s; }
-      .btn-press-3 { animation: calcPress 1.5s ease-in-out infinite 0.6s; }
-    `}</style>
-
-    {/* Screen */}
-    <div className="w-36 bg-gray-950 rounded-xl px-4 py-3 mb-1 border border-gray-700">
-      <p className="text-gray-400 text-[10px] text-right">2 + 3 =</p>
-      <p className="text-green-400 text-2xl font-bold text-right tracking-wider">5</p>
-    </div>
-
-    {/* Keypad */}
-    <div className="grid grid-cols-4 gap-1.5 w-36">
-      {['C','±','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','+','='].map((k, i) => (
-        <div
-          key={i}
-          className={`
-            flex items-center justify-center rounded-lg text-xs font-bold h-7
-            ${k === '=' ? 'bg-green-500 text-white col-span-1' : ''}
-            ${['÷','×','−','+'].includes(k) ? 'bg-orange-500 text-white' : ''}
-            ${['C','±','%'].includes(k) ? 'bg-gray-600 text-white' : ''}
-            ${!['=','÷','×','−','+','C','±','%'].includes(k) ? 'bg-gray-700 text-gray-100' : ''}
-            ${i % 3 === 0 ? 'btn-press' : i % 3 === 1 ? 'btn-press-2' : 'btn-press-3'}
-          `}
-        >
-          {k}
-        </div>
-      ))}
-    </div>
-
-    {/* Android label */}
-    <div className="absolute bottom-3 flex items-center gap-1 opacity-50">
-      <span className="text-green-400 text-[10px] font-semibold">Android · Java · XML</span>
-    </div>
-  </div>
-);
-const SitePreview = ({ url, title }) => (
-  <div className="w-full h-full relative overflow-hidden bg-gray-100">
-    <iframe
-      src={url}
-      title={title}
-      className="w-[200%] h-[200%] origin-top-left pointer-events-none border-0"
-      style={{ transform: 'scale(0.5)', transformOrigin: '0 0' }}
-      loading="lazy"
-      sandbox="allow-scripts allow-same-origin"
-    />
-    {/* overlay so card hover doesn't interact with iframe */}
-    <div className="absolute inset-0" />
-  </div>
-);
-
-/* ── Decides which image type to render ── */
-const CardImage = ({ project }) => {
-  if (project.imageType === 'illustration') return <FinanceIllustration />;
-  if (project.imageType === 'illustration-calc') return <CalcIllustration />;
-  if (project.imageType === 'screenshot') return <SitePreview url={project.image} title={project.title} />;
-  // local file image
-  return (
-    <img
-      src={project.image}
-      alt={project.title}
-      className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
-    />
-  );
-};
+import { FaArrowRight, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 
 const Project = () => {
-  const scrollRef = useRef(null);
+  const [filter, setFilter] = useState('All');
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const scrollContainerRef = useRef(null);
+
+  const filters = ['All', 'Web', 'Mobile', 'AI', 'Deployed', 'In development'];
+
+  const filteredProjects = filter === 'All' 
+    ? PROJECTS 
+    : PROJECTS.filter(p => {
+        if (filter === 'Web') return p.tags.includes('React') || p.tags.includes('Next.js');
+        if (filter === 'Mobile') return p.tags.includes('React Native') || p.tags.includes('Android');
+        if (filter === 'AI') return p.tags.includes('AI') || p.tags.includes('AI/ML') || p.tags.includes('NLP');
+        if (filter === 'Deployed') return p.link && p.link !== '#';
+        if (filter === 'In development') return p.status;
+        return true;
+      });
 
   const scroll = (direction) => {
-    if (!scrollRef.current) return;
-    const { scrollLeft, clientWidth } = scrollRef.current;
-    const singleLoopWidth = scrollRef.current.scrollWidth / 2;
-    let next;
-    if (direction === 'next') {
-      next = scrollLeft + clientWidth;
-      if (next >= singleLoopWidth - 100) next = 0;
-    } else {
-      next = scrollLeft - clientWidth;
-      if (next <= 0) next = singleLoopWidth - clientWidth;
+    if (scrollContainerRef.current) {
+      const scrollAmount = 400;
+      scrollContainerRef.current.scrollBy({
+        left: direction === 'left' ? -scrollAmount : scrollAmount,
+        behavior: 'smooth'
+      });
     }
-    scrollRef.current.scrollTo({ left: next, behavior: 'smooth' });
   };
 
-  const animationDuration = PROJECTS.length * 7;
+  const featured = PROJECTS[selectedIndex];
+  
+  // Debug logging
+  if (selectedIndex === 0) {
+    console.log('SafeSpeak project data:', {
+      title: featured.title,
+      caseStudyUrl: featured.caseStudyUrl,
+      hasCaseStudy: !!featured.caseStudyUrl
+    });
+  }
 
   return (
-    <>
-      <style>{`
-        @keyframes projectScroll {
-          0%   { transform: translateX(0); }
-          100% { transform: translateX(calc(-50% - 0.75rem)); }
-        }
-        .proj-wrapper {
-          animation: projectScroll ${animationDuration}s linear infinite;
-          display: flex;
-        }
-        .proj-container:hover .proj-wrapper {
-          animation-play-state: paused;
-        }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-      `}</style>
+    <section id='projects' style={{paddingTop: '50px', paddingBottom: '50px', background: 'var(--bg)', borderTop: '1px solid var(--line)'}}>
+      <div className='container'>
+        
+        {/* Header */}
+        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '24px'}}>
+          <div>
+            <h2 style={{fontSize: '28px', fontWeight: '700', color: 'var(--tx)', marginBottom: '6px'}}>
+              Projects
+            </h2>
+            <p style={{color: 'var(--mu)', fontSize: '13px'}}>
+              Web projects on desktop, mobile projects on a phone. Pick one to see it in detail.
+            </p>
+          </div>
 
-      <section id='projects' className='mt-8 py-12 bg-gray-50'>
-        <div className='container mx-auto px-4 md:px-8'>
-          <h4 className='section-title text-center'>Recent Projects</h4>
-          <p className='text-sm text-center text-gray-500 mt-4 max-w-xl mx-auto leading-6'>
-            From concept to deployment — projects that showcase clean code, real-world problem solving,
-            and end-to-end full-stack development.
-          </p>
+          {/* Filter Pills */}
+          <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap'}}>
+            {filters.map((f) => (
+              <button
+                key={f}
+                onClick={() => setFilter(f)}
+                style={{
+                  padding: '6px 14px',
+                  borderRadius: '999px',
+                  fontSize: '12px',
+                  fontWeight: '600',
+                  border: 'none',
+                  background: filter === f ? 'var(--ac)' : 'rgba(255,255,255,0.05)',
+                  color: filter === f ? 'var(--onac)' : 'var(--mu)',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s'
+                }}
+                className='filter-btn'
+              >
+                {f}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className='relative mt-10 mx-auto max-w-7xl'>
-          <div className='proj-container overflow-hidden relative px-12'>
-
-            {/* Left Arrow */}
-            <button
-              onClick={() => scroll('prev')}
-              className='absolute left-1 top-1/2 -translate-y-1/2 z-10 bg-green-900 hover:bg-green-700 rounded-full p-2.5 shadow-lg transition'
-              aria-label='Scroll Left'
-            >
-              <ArrowLeft />
-            </button>
-
-            {/* Cards */}
-            <div ref={scrollRef} className='flex pb-4 no-scrollbar overflow-x-auto'>
-              <div className='flex proj-wrapper gap-6'>
-                {[...PROJECTS, ...PROJECTS].map((project, index) => (
-                  <div
-                    key={`${project.id}-${index}`}
-                    className='min-w-[270px] max-w-[270px] bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col overflow-hidden border border-gray-100'
-                  >
-                    {/* Image / Preview / Illustration */}
-                    <div className='relative h-44 overflow-hidden bg-gray-100'>
-                      <CardImage project={project} />
-                      {project.link !== '#' && (
-                        <span className='absolute top-3 right-3 bg-green-600 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full shadow z-10'>
-                          Live
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Content */}
-                    <div className='flex flex-col flex-1 p-4 gap-3'>
-                      <h3 className='text-sm font-bold text-gray-900 leading-tight'>{project.title}</h3>
-                      <p className='text-xs text-gray-500 leading-5 flex-1'>{project.description}</p>
-
-                      {/* Tags */}
-                      <div className='flex flex-wrap gap-1.5'>
-                        {project.tags.map(tag => (
-                          <span key={tag} className='text-[10px] font-medium px-2 py-0.5 rounded-full bg-gray-100 text-gray-600'>
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* Links */}
-                      <div className='flex items-center gap-3 pt-1 border-t border-gray-100'>
-                        <a
-                          href={project.github}
-                          target='_blank'
-                          rel='noopener noreferrer'
-                          className='flex items-center gap-1.5 text-xs font-medium text-gray-700 hover:text-black transition'
-                        >
-                          <FaGithub className='w-3.5 h-3.5' />
-                          GitHub
-                        </a>
-                        {project.link !== '#' && (
-                          <a
-                            href={project.link}
-                            target='_blank'
-                            rel='noopener noreferrer'
-                            className='flex items-center gap-1.5 text-xs font-medium text-green-700 hover:text-green-900 transition ml-auto'
-                          >
-                            <FaExternalLinkAlt className='w-3 h-3' />
-                            Live Demo
-                          </a>
-                        )}
-                      </div>
-                    </div>
+        {/* Main Layout */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr 300px',
+          gap: '20px'
+        }}
+        className='projects-main-grid'>
+          
+          {/* LEFT: Featured SafeSpeak */}
+          <div style={{
+            border: '1px solid var(--ac)',
+            borderRadius: '14px',
+            padding: '0',
+            background: 'var(--card)',
+            position: 'relative',
+            overflow: 'hidden',
+            display: 'grid',
+            gridTemplateColumns: '400px 1fr',
+            alignItems: 'center',
+            minHeight: '340px'
+          }}
+          className='featured-main-card'>
+            {/* LEFT CONTENT: Project Info */}
+            <div style={{padding: '28px', borderRight: '1px solid var(--line)'}}>
+              <div style={{background: 'lime', color: 'black', padding: '20px', marginBottom: '10px', fontWeight: 'bold', fontSize: '18px', border: '5px solid red'}}>
+                ⚡ VERSION: {Date.now()} ⚡ FILE IS LOADING ⚡
+              </div>              {/* Badges */}
+              <div style={{display: 'flex', gap: '8px', marginBottom: '14px'}}>
+                {featured.link && featured.link !== '#' ? (
+                  <div style={{
+                    display: 'inline-block',
+                    background: 'rgba(34,197,94,0.15)',
+                    color: '#22c55e',
+                    fontSize: '10px',
+                    fontWeight: '700',
+                    padding: '4px 10px',
+                    borderRadius: '999px',
+                    border: '1px solid rgba(34,197,94,0.3)'
+                  }}>
+                    Deployed
                   </div>
+                ) : featured.status ? (
+                  <div style={{
+                    display: 'inline-block',
+                    background: 'rgba(234,179,8,0.15)',
+                    color: '#fbbf24',
+                    fontSize: '10px',
+                    fontWeight: '700',
+                    padding: '4px 10px',
+                    borderRadius: '999px',
+                    border: '1px solid rgba(234,179,8,0.3)'
+                  }}>
+                    {featured.status}
+                  </div>
+                ) : null}
+                <div style={{
+                  display: 'inline-block',
+                  background: 'rgba(255,255,255,0.05)',
+                  color: 'var(--mu)',
+                  fontSize: '10px',
+                  fontWeight: '600',
+                  padding: '4px 10px',
+                  borderRadius: '999px'
+                }}>
+                  {featured.tags.includes('React Native') || featured.tags.includes('Android') ? 'Mobile' : 'Web'}
+                </div>
+              </div>
+
+              {/* Title */}
+              <h3 style={{fontSize: '26px', fontWeight: '700', color: 'var(--tx)', marginBottom: '12px', lineHeight: '1.2'}}>
+                {featured.title}
+              </h3>
+
+              {/* Description */}
+              <p style={{fontSize: '13px', color: 'var(--mu)', lineHeight: '1.6', marginBottom: '18px'}}>
+                {featured.description}
+              </p>
+
+              {/* Tags */}
+              <div style={{display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '18px'}}>
+                {featured.tags.map(tag => (
+                  <span key={tag} style={{
+                    fontSize: '11px',
+                    fontWeight: '600',
+                    padding: '4px 10px',
+                    borderRadius: '6px',
+                    background: 'rgba(255,255,255,0.05)',
+                    color: 'var(--mu)'
+                  }}>
+                    {tag}
+                  </span>
                 ))}
+                {featured.id === '01' && (
+                  <span style={{
+                    fontSize: '11px',
+                    fontWeight: '600',
+                    padding: '4px 10px',
+                    borderRadius: '6px',
+                    background: 'rgba(255,255,255,0.05)',
+                    color: 'var(--mu)'
+                  }}>
+                    NLP
+                  </span>
+                )}
+              </div>
+
+              {/* Buttons */}
+              <div style={{display: 'flex', gap: '10px', flexDirection: 'column'}}>
+                <div style={{fontSize: '10px', color: 'red'}}>
+                  DEBUG: id={featured.id}, hasUrl={!!featured.caseStudyUrl}, url={featured.caseStudyUrl}
+                </div>
+                {(featured.caseStudyUrl || featured.id === '01') ? (
+                  <a
+                    href={featured.caseStudyUrl || '/safespeak-case-study.html'}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    style={{
+                      background: 'var(--ac)',
+                      color: 'var(--onac)',
+                      border: 'none',
+                      padding: '9px 18px',
+                      borderRadius: '999px',
+                      fontSize: '12px',
+                      fontWeight: '600',
+                      textDecoration: 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      cursor: 'pointer',
+                      transition: 'all 0.2s'
+                    }}
+                    className='btn-primary'
+                  >
+                    View case study
+                  </a>
+                ) : (
+                  <button style={{
+                    background: 'rgba(255,255,255,0.1)',
+                    color: 'var(--mu)',
+                    border: 'none',
+                    padding: '9px 18px',
+                    borderRadius: '999px',
+                    fontSize: '12px',
+                    fontWeight: '600',
+                    cursor: 'not-allowed',
+                    transition: 'all 0.2s',
+                    opacity: 0.5
+                  }}
+                  disabled>
+                    Case study coming soon
+                  </button>
+                )}
+                <a
+                  href={featured.link}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  style={{
+                    background: 'transparent',
+                    color: 'var(--tx)',
+                    border: '1px solid var(--line)',
+                    padding: '9px 18px',
+                    borderRadius: '999px',
+                    fontSize: '12px',
+                    fontWeight: '600',
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    transition: 'all 0.2s'
+                  }}
+                  className='btn-secondary'
+                >
+                  Live demo
+                </a>
               </div>
             </div>
 
-            {/* Right Arrow */}
-            <button
-              onClick={() => scroll('next')}
-              className='absolute right-1 top-1/2 -translate-y-1/2 z-10 bg-green-900 hover:bg-green-700 rounded-full p-2.5 shadow-lg transition'
-              aria-label='Scroll Right'
-            >
-              <ArrowRight />
-            </button>
+            {/* RIGHT CONTENT: Device Mockup */}
+            <div style={{
+              position: 'relative',
+              height: '340px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: 'radial-gradient(circle at 50% 50%, rgba(25,213,138,0.05), transparent 70%)'
+            }}>
+              {featured.link !== '#' && featured.imageType === 'screenshot' ? (
+                <>
+                  {/* Mobile Phone - Left */}
+                  <div style={{
+                    width: '140px',
+                    height: '280px',
+                    background: '#000',
+                    borderRadius: '22px',
+                    border: '7px solid #0a0a0a',
+                    overflow: 'hidden',
+                    position: 'absolute',
+                    left: '50px',
+                    zIndex: 2,
+                    boxShadow: '0 20px 50px rgba(0,0,0,0.6)'
+                  }}>
+                    <div style={{width: '45px', height: '4px', background: '#1a1a1a', margin: '10px auto 6px', borderRadius: '3px'}}></div>
+                    <iframe
+                      src={featured.image}
+                      style={{width: '280px', height: '560px', border: 'none', transform: 'scale(0.5)', transformOrigin: 'top left', pointerEvents: 'none'}}
+                      title={`${featured.title} Mobile`}
+                    />
+                  </div>
+
+                  {/* Desktop/Laptop - Right, overlapping */}
+                  <div style={{
+                    width: '380px',
+                    height: '230px',
+                    background: '#1a1a1a',
+                    borderRadius: '14px 14px 0 0',
+                    border: '7px solid #0a0a0a',
+                    borderBottom: 'none',
+                    overflow: 'hidden',
+                    position: 'absolute',
+                    right: '30px',
+                    boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
+                    zIndex: 1
+                  }}>
+                    <iframe
+                      src={featured.image}
+                      style={{width: '100%', height: '100%', border: 'none', pointerEvents: 'none'}}
+                      title={`${featured.title} Desktop`}
+                    />
+                  </div>
+                  {/* Laptop Base */}
+                  <div style={{
+                    width: '420px',
+                    height: '12px',
+                    background: 'linear-gradient(to bottom, #0a0a0a, #040404)',
+                    borderRadius: '0 0 10px 10px',
+                    position: 'absolute',
+                    right: '10px',
+                    bottom: 'calc(50% - 127px)',
+                    zIndex: 0
+                  }}></div>
+                </>
+              ) : (
+                <div style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexDirection: 'column',
+                  gap: '16px',
+                  opacity: 0.3
+                }}>
+                  <div style={{fontSize: '80px'}}>
+                    {featured.tags.includes('Mobile') || featured.tags.includes('Android') ? '📱' : '💻'}
+                  </div>
+                  <div style={{fontSize: '14px', color: 'var(--mu)', textAlign: 'center'}}>
+                    Preview not available
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* RIGHT: Project List */}
+          <div style={{
+            border: '1px solid var(--line)',
+            borderRadius: '14px',
+            padding: '18px',
+            background: 'var(--card)',
+            alignSelf: 'start'
+          }}>
+            <h3 style={{fontSize: '14px', fontWeight: '700', color: 'var(--tx)', marginBottom: '14px'}}>
+              All Projects
+            </h3>
+            {filteredProjects.slice(0, 5).map((project, index) => (
+              <div
+                key={project.id}
+                onClick={() => setSelectedIndex(PROJECTS.indexOf(project))}
+                style={{
+                  paddingTop: index === 0 ? '0' : '12px',
+                  paddingBottom: '12px',
+                  borderTop: index === 0 ? 'none' : '1px solid var(--line)',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s'
+                }}
+                className='project-list-item'
+              >
+                <div style={{display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px'}}>
+                  <span style={{
+                    width: '6px',
+                    height: '6px',
+                    borderRadius: '50%',
+                    background: selectedIndex === PROJECTS.indexOf(project) ? 'var(--ac)' : 'var(--mu)',
+                    flexShrink: 0
+                  }}></span>
+                  <h4 style={{fontSize: '13px', fontWeight: '700', color: selectedIndex === PROJECTS.indexOf(project) ? 'var(--ac)' : 'var(--tx)'}}>
+                    {project.title}
+                  </h4>
+                </div>
+                <p style={{fontSize: '11.5px', color: 'var(--mu)', marginLeft: '14px', lineHeight: '1.4'}}>
+                  {project.tags.slice(0, 2).join(' + ')}
+                  {project.link && project.link !== '#' ? ' • Deployed' : ''}
+                </p>
+                {project.status && (
+                  <div style={{
+                    display: 'inline-block',
+                    marginLeft: '14px',
+                    marginTop: '5px',
+                    fontSize: '9px',
+                    fontWeight: '700',
+                    padding: '3px 8px',
+                    borderRadius: '999px',
+                    background: 'rgba(234,179,8,0.15)',
+                    color: '#fbbf24',
+                    border: '1px solid rgba(234,179,8,0.3)'
+                  }}>
+                    {project.status}
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
         </div>
-      </section>
-    </>
+
+        {/* All Projects Horizontal Scroll */}
+        <div style={{position: 'relative', marginTop: '20px'}}>
+          <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px'}}>
+            <h3 style={{fontSize: '16px', fontWeight: '700', color: 'var(--tx)'}}>
+              View case
+            </h3>
+            <div style={{display: 'flex', gap: '6px'}}>
+              <button
+                onClick={() => scroll('left')}
+                style={{
+                  width: '32px',
+                  height: '32px',
+                  borderRadius: '50%',
+                  border: '1px solid var(--line)',
+                  background: 'var(--card)',
+                  color: 'var(--tx)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s'
+                }}
+                className='scroll-btn'
+              >
+                <FaChevronLeft size={12} />
+              </button>
+              <button
+                onClick={() => scroll('right')}
+                style={{
+                  width: '32px',
+                  height: '32px',
+                  borderRadius: '50%',
+                  border: '1px solid var(--line)',
+                  background: 'var(--card)',
+                  color: 'var(--tx)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s'
+                }}
+                className='scroll-btn'
+              >
+                <FaChevronRight size={12} />
+              </button>
+            </div>
+          </div>
+
+          {/* Horizontal Scroll Container */}
+          <div
+            ref={scrollContainerRef}
+            style={{
+              display: 'flex',
+              gap: '12px',
+              overflowX: 'auto',
+              scrollBehavior: 'smooth',
+              paddingBottom: '8px'
+            }}
+            className='projects-scroll'
+          >
+            {filteredProjects.map((project) => (
+              <div
+                key={project.id}
+                onClick={() => setSelectedIndex(PROJECTS.indexOf(project))}
+                style={{
+                  minWidth: '220px',
+                  border: '1px solid var(--line)',
+                  borderRadius: '12px',
+                  background: 'var(--card)',
+                  overflow: 'hidden',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s',
+                  flexShrink: 0
+                }}
+                className='project-card'
+              >
+                {/* Screenshot/Preview */}
+                <div style={{
+                  height: '130px',
+                  background: '#0a0a0a',
+                  overflow: 'hidden',
+                  position: 'relative',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                }}>
+                  {project.link !== '#' && project.imageType === 'screenshot' ? (
+                    <iframe
+                      src={project.image}
+                      style={{
+                        width: '200%',
+                        height: '200%',
+                        border: 'none',
+                        transform: 'scale(0.5)',
+                        transformOrigin: 'top left',
+                        pointerEvents: 'none'
+                      }}
+                      title={project.title}
+                    />
+                  ) : (
+                    <div style={{fontSize: '40px', opacity: 0.2}}>
+                      {project.tags.includes('Mobile') || project.tags.includes('Android') ? '📱' : '💻'}
+                    </div>
+                  )}
+                  
+                  {/* Status Badge */}
+                  {project.status && (
+                    <div style={{
+                      position: 'absolute',
+                      top: '8px',
+                      right: '8px',
+                      background: 'rgba(234,179,8,0.9)',
+                      color: 'white',
+                      fontSize: '9px',
+                      fontWeight: '700',
+                      padding: '3px 8px',
+                      borderRadius: '999px'
+                    }}>
+                      {project.status}
+                    </div>
+                  )}
+                  {!project.status && project.link !== '#' && (
+                    <div style={{
+                      position: 'absolute',
+                      top: '8px',
+                      right: '8px',
+                      background: 'rgba(34,197,94,0.9)',
+                      color: 'white',
+                      fontSize: '9px',
+                      fontWeight: '700',
+                      padding: '3px 8px',
+                      borderRadius: '999px'
+                    }}>
+                      Deployed
+                    </div>
+                  )}
+                </div>
+
+                {/* Info */}
+                <div style={{padding: '12px'}}>
+                  <h4 style={{fontSize: '13px', fontWeight: '700', color: 'var(--tx)', marginBottom: '5px'}}>
+                    {project.title}
+                  </h4>
+                  <p style={{fontSize: '11px', color: 'var(--mu)', marginBottom: '10px', lineHeight: '1.4'}}>
+                    {project.tags.slice(0, 2).join(' • ')}
+                  </p>
+                  {project.link !== '#' && (
+                    <a
+                      href={project.link}
+                      target='_blank'
+                      rel='noopener noreferrer'
+                      style={{
+                        fontSize: '11px',
+                        fontWeight: '600',
+                        color: 'var(--ac)',
+                        textDecoration: 'none',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px'
+                      }}
+                      className='view-link'
+                    >
+                      View <FaArrowRight size={9} />
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <style jsx>{`
+        .filter-btn:hover {
+          background: var(--ac);
+          color: var(--onac);
+        }
+        .btn-primary:hover {
+          opacity: 0.9;
+        }
+        .btn-secondary:hover {
+          border-color: var(--ac);
+        }
+        .project-list-item:hover h4 {
+          color: var(--ac);
+        }
+        .scroll-btn:hover {
+          border-color: var(--ac);
+          background: rgba(25,213,138,0.1);
+        }
+        .project-card:hover {
+          border-color: var(--ac);
+          transform: translateY(-2px);
+        }
+        .view-link:hover {
+          text-decoration: underline;
+        }
+        .projects-scroll::-webkit-scrollbar {
+          height: 5px;
+        }
+        .projects-scroll::-webkit-scrollbar-track {
+          background: var(--bg2);
+          border-radius: 10px;
+        }
+        .projects-scroll::-webkit-scrollbar-thumb {
+          background: var(--ac);
+          border-radius: 10px;
+        }
+        .featured-main-card {
+          grid-template-columns: 400px 1fr !important;
+        }
+        @media (max-width: 1020px) {
+          .projects-main-grid {
+            grid-template-columns: 1fr !important;
+          }
+          .featured-main-card {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
+    </section>
   );
 };
 

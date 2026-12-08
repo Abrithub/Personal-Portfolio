@@ -1,31 +1,81 @@
 import React from 'react';
 import { SOCIAL_LINKS } from './src/data';
+import { FaGithub, FaLinkedin, FaTelegram, FaWhatsapp, FaEnvelope } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gray-800 text-white py-12">
-      <div className="container mx-auto px-4 text-center">
-        <div className="flex flex-wrap justify-center gap-4 md:gap-8 mb-6">
-          {SOCIAL_LINKS.map(social => {
-            const IconComponent = social.icon;
-            return (
-              <a
-                key={social.id}
-                href={social.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-green-400 transition"
-                title={social.name}
-              >
-                <IconComponent size={28} />
+    <footer style={{
+      borderTop: '1px solid var(--line)',
+      padding: '22px 0',
+      background: 'var(--bg)'
+    }}>
+      <div className='container'>
+        <div style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '16px',
+          fontSize: '12px',
+          color: 'var(--mu)'
+        }}>
+          {/* Left: Logo + Name */}
+          <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
+            <span style={{color: 'var(--ac)', fontSize: '18px', fontWeight: '700'}}>{'</>'}</span>
+            <span style={{fontWeight: '600', color: 'var(--tx)'}}>Abraham Berhanu</span>
+          </div>
+
+          {/* Center: Info */}
+          <div style={{display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center'}}>
+            <span>Full-Stack Developer</span>
+            <span>·</span>
+            <span>Addis Ababa, Ethiopia</span>
+            <span>·</span>
+            <span>Remote</span>
+          </div>
+
+          {/* Right: Copyright + Social Icons */}
+          <div style={{display: 'flex', alignItems: 'center', gap: '16px'}}>
+            <span>© {currentYear} Abraham Berhanu. All rights reserved.</span>
+            
+            <div style={{display: 'flex', gap: '10px'}}>
+              <a href='https://github.com/Abrithub' target='_blank' rel='noopener noreferrer' style={{color: 'var(--mu)', transition: 'color 0.2s'}} className='footer-social'>
+                <FaGithub size={16} />
               </a>
-            );
-          })}
+              <a href='https://www.linkedin.com/in/abraham-berhanu-7b4a883158' target='_blank' rel='noopener noreferrer' style={{color: 'var(--mu)', transition: 'color 0.2s'}} className='footer-social'>
+                <FaLinkedin size={16} />
+              </a>
+              <a href='https://twitter.com/yourusername' target='_blank' rel='noopener noreferrer' style={{color: 'var(--mu)', transition: 'color 0.2s'}} className='footer-social'>
+                <FaXTwitter size={16} />
+              </a>
+              <a href='https://t.me/ForBetterment' target='_blank' rel='noopener noreferrer' style={{color: 'var(--mu)', transition: 'color 0.2s'}} className='footer-social'>
+                <FaTelegram size={16} />
+              </a>
+              <a href='https://wa.me/251965485715' target='_blank' rel='noopener noreferrer' style={{color: 'var(--mu)', transition: 'color 0.2s'}} className='footer-social'>
+                <FaWhatsapp size={16} />
+              </a>
+              <a href='mailto:abbetterment@gmail.com' style={{color: 'var(--mu)', transition: 'color 0.2s'}} className='footer-social'>
+                <FaEnvelope size={16} />
+              </a>
+            </div>
+          </div>
         </div>
-        <p className="text-base text-gray-400">&copy; {currentYear} Abraham Berhanu. All rights reserved.</p>
       </div>
+
+      <style jsx>{`
+        .footer-social:hover {
+          color: var(--ac);
+        }
+        @media (max-width: 768px) {
+          footer > div > div {
+            flex-direction: column;
+            text-align: center;
+          }
+        }
+      `}</style>
     </footer>
   );
 };
