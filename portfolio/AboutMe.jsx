@@ -226,7 +226,7 @@ const AboutMe = () => (
         {/* LEFT — sticky */}
         <div className="ab-left">
           <div className="ab-photo-frame">
-            <img src="/src/images/aboutme.jpg" alt="Abraham Berhanu" />
+            <img src="/images/aboutme.jpg" alt="Abraham Berhanu" />
             <div className="ab-corner ab-corner-tl" />
             <div className="ab-corner ab-corner-br" />
           </div>
