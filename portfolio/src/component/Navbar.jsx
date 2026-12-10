@@ -164,6 +164,9 @@ const Navbar = () => {
           .nav-links {
             display: none !important;
           }
+          .hire-btn {
+            display: none !important;
+          }
         }
         .mobile-menu-btn {
           display: none;
@@ -176,6 +179,7 @@ const Navbar = () => {
             color: var(--ac);
             font-size: 24px;
             cursor: pointer;
+            margin-left: 12px;
           }
         }
       `}</style>

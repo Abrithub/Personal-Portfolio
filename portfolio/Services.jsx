@@ -156,21 +156,46 @@ const IconBox = ({ Icon }) => (
 
 const ServiceCard = ({ service, index, reducedMotion }) => {
   const ref = useReveal(reducedMotion);
-  const [isOpen, setIsOpen] = React.useState(index === 0); // First card open by default
-  const isMobile = typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches;
+  const [isOpen, setIsOpen] = React.useState(index === 0);
+  const [isMobile, setIsMobile] = React.useState(false);
+
+  React.useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 640);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
   
   // Mobile accordion mode
   if (isMobile) {
     return (
-      <div ref={ref} className="srv-accordion-item srv-rv" style={{ '--delay': `${index * 50}ms` }}>
+      <div 
+        ref={ref} 
+        className="srv-accordion-item srv-rv" 
+        style={{ '--delay': `${index * 50}ms` }}
+      >
         <button
           className="srv-accordion-header"
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
           aria-controls={`service-${index}`}
         >
-          <IconBox Icon={service.Icon} />
-          <h3 style={{ fontSize: 17, margin: 0, flex: 1, textAlign: 'left' }}>
+          <div className="srv-icon-box" style={{
+            width: 36, height: 36,
+            borderRadius: 10,
+            display: 'flex', 
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: 'color-mix(in srgb, var(--ac) 14%, transparent)',
+            color: 'var(--ac)',
+            flexShrink: 0,
+            marginBottom: 0,
+          }}>
+            <service.Icon size={18} strokeWidth={1.75} aria-hidden="true" />
+          </div>
+          <h3 style={{ fontSize: 15, margin: 0, flex: 1, textAlign: 'left', fontWeight: 700 }}>
             {service.title}
           </h3>
           <svg
@@ -186,6 +211,7 @@ const ServiceCard = ({ service, index, reducedMotion }) => {
               transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
               transition: 'transform 0.3s',
               color: 'var(--ac)',
+              flexShrink: 0,
             }}
             aria-hidden="true"
           >
@@ -196,7 +222,7 @@ const ServiceCard = ({ service, index, reducedMotion }) => {
           id={`service-${index}`}
           className="srv-accordion-body"
           style={{
-            maxHeight: isOpen ? '500px' : '0',
+            maxHeight: isOpen ? '800px' : '0',
             opacity: isOpen ? 1 : 0,
           }}
         >
@@ -569,46 +595,75 @@ const Services = () => {
           ))}
         </div>
 
-        {/* responsive grid override */}
+        /* responsive grid override */}
         <style>{`
-          @media (max-width: 960px) { .srv-cards-grid { grid-template-columns: repeat(2, 1fr); } }
+          @media (max-width: 960px) { 
+            .srv-cards-grid { 
+              grid-template-columns: repeat(2, 1fr); 
+            } 
+          }
           @media (max-width: 640px) { 
             .srv-cards-grid { 
-              grid-template-columns: 1fr;
-              gap: 0;
+              display: block !important;
+            }
+            /* Hide desktop cards on mobile */
+            .srv-cards-grid > .srv-card {
+              display: none !important;
+            }
+            /* Show accordion items on mobile */
+            .srv-cards-grid > .srv-accordion-item {
+              display: block !important;
+            }
+            /* Better mobile padding */
+            #skills {
+              padding-left: 16px !important;
+              padding-right: 16px !important;
+            }
+            #skills > div {
+              padding-left: 0 !important;
+              padding-right: 0 !important;
             }
           }
           
           /* Mobile accordion styles */
           @media (max-width: 640px) {
+            .srv-cards-grid {
+              display: block !important;
+            }
+            .srv-card {
+              display: none !important;
+            }
             .srv-accordion-item {
+              display: block !important;
               border-bottom: 1px solid var(--line);
+              background: var(--bg);
             }
             .srv-accordion-item:first-child {
               border-top: 1px solid var(--line);
             }
             .srv-accordion-header {
               width: 100%;
-              height: 64px;
+              min-height: 68px;
               display: flex;
               align-items: center;
               gap: 12px;
-              padding: 0 16px;
+              padding: 12px 16px;
               background: var(--bg);
               border: none;
               cursor: pointer;
               transition: background 0.2s;
               font-family: inherit;
+              text-align: left;
             }
             .srv-accordion-header:hover {
               background: var(--card);
             }
             .srv-accordion-header .srv-icon-box {
-              margin-bottom: 0;
+              margin-bottom: 0 !important;
             }
             .srv-accordion-body {
               overflow: hidden;
-              transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+              transition: max-height 0.4s ease-out, opacity 0.4s ease-out;
               padding: 0 16px;
             }
             .srv-accordion-body > *:first-child {
