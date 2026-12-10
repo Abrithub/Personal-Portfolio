@@ -595,7 +595,7 @@ const Services = () => {
           ))}
         </div>
 
-        /* responsive grid override */}
+        {/* responsive grid override */}
         <style>{`
           @media (max-width: 960px) { 
             .srv-cards-grid { 
