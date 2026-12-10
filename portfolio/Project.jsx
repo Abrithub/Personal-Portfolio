@@ -620,6 +620,82 @@ const Project = () => {
             grid-template-columns: 1fr !important;
           }
         }
+        
+        /* Mobile-only fixes (below 640px) */
+        @media (max-width: 640px) {
+          /* Header: stack title and filters */
+          #projects > div > div:first-child {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 16px;
+          }
+          
+          /* Filter pills: horizontal scrollable row, no wrapping */
+          #projects > div > div:first-child > div:last-child {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            flex-wrap: nowrap !important;
+            padding-bottom: 8px;
+            -webkit-overflow-scrolling: touch;
+          }
+          #projects > div > div:first-child > div:last-child::-webkit-scrollbar {
+            height: 4px;
+          }
+          #projects > div > div:first-child > div:last-child::-webkit-scrollbar-thumb {
+            background: var(--ac);
+            border-radius: 2px;
+          }
+          .filter-btn {
+            flex-shrink: 0 !important;
+            white-space: nowrap;
+          }
+          
+          /* Hide "All Projects" sidebar list */
+          .projects-main-grid > div:last-child {
+            display: none !important;
+          }
+          
+          /* Featured card: single column, status badge in body */
+          .featured-main-card {
+            grid-template-columns: 1fr !important;
+            min-height: auto !important;
+          }
+          .featured-main-card > div:first-child {
+            border-right: none !important;
+            border-bottom: 1px solid var(--line);
+          }
+          
+          /* Move status badge into card body, not over image */
+          .featured-main-card > div:last-child > div[style*="position: absolute"][style*="top: 8px"] {
+            position: static !important;
+            display: inline-block;
+            margin-left: 0 !important;
+            margin-right: 8px;
+          }
+          
+          /* Carousel thumbnails: 16:10 aspect ratio with object-fit: contain */
+          .project-card > div:first-child {
+            height: 0 !important;
+            padding-bottom: 62.5% !important; /* 16:10 = 10/16 = 0.625 */
+            position: relative;
+            background: #0a0a0a !important;
+          }
+          .project-card > div:first-child > iframe,
+          .project-card > div:first-child > div {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+          }
+          
+          /* Carousel scroll: show carousel only */
+          #projects > div > div:nth-child(2) {
+            display: block !important;
+          }
+        }
       `}</style>
     </section>
   );

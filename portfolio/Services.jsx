@@ -141,7 +141,7 @@ function useReveal(reducedMotion) {
 /* ─── sub-components ────────────────────────────────────────── */
 
 const IconBox = ({ Icon }) => (
-  <div style={{
+  <div className="srv-icon-box" style={{
     width: 44, height: 44,
     borderRadius: 12,
     display: 'grid', placeItems: 'center',
@@ -156,6 +156,102 @@ const IconBox = ({ Icon }) => (
 
 const ServiceCard = ({ service, index, reducedMotion }) => {
   const ref = useReveal(reducedMotion);
+  const [isOpen, setIsOpen] = React.useState(index === 0); // First card open by default
+  const isMobile = typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches;
+  
+  // Mobile accordion mode
+  if (isMobile) {
+    return (
+      <div ref={ref} className="srv-accordion-item srv-rv" style={{ '--delay': `${index * 50}ms` }}>
+        <button
+          className="srv-accordion-header"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-expanded={isOpen}
+          aria-controls={`service-${index}`}
+        >
+          <IconBox Icon={service.Icon} />
+          <h3 style={{ fontSize: 17, margin: 0, flex: 1, textAlign: 'left' }}>
+            {service.title}
+          </h3>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            style={{
+              transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+              transition: 'transform 0.3s',
+              color: 'var(--ac)',
+            }}
+            aria-hidden="true"
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+        <div
+          id={`service-${index}`}
+          className="srv-accordion-body"
+          style={{
+            maxHeight: isOpen ? '500px' : '0',
+            opacity: isOpen ? 1 : 0,
+          }}
+        >
+          <p style={{ color: 'var(--mu)', lineHeight: 1.5, margin: '0 0 12px', fontSize: 14 }}>
+            {service.desc}
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginBottom: 12 }}>
+            {service.tags.map(tag => (
+              <span key={tag} style={{
+                fontSize: 11.5,
+                padding: '3px 9px',
+                borderRadius: 999,
+                border: '1px solid var(--line)',
+                color: 'var(--mu)',
+              }}>
+                {tag}
+              </span>
+            ))}
+          </div>
+          <div style={{
+            fontSize: 12.5,
+            lineHeight: 1.55,
+            color: 'var(--mu)',
+            borderTop: '1px dashed var(--line)',
+            paddingTop: 10,
+          }}>
+            <span style={{
+              display: 'block',
+              fontSize: 11,
+              textTransform: 'uppercase',
+              letterSpacing: '0.06em',
+              marginBottom: 3,
+            }}>
+              Project examples:
+            </span>
+            {service.projects.map((p, i) => (
+              <React.Fragment key={p.label}>
+                {i > 0 && ', '}
+                {p.id ? (
+                  <ProjectLink label={p.label} />
+                ) : (
+                  <span style={{ color: 'var(--tx)', fontWeight: 600 }}>{p.label}</span>
+                )}
+                {p.note && (
+                  <span style={{ color: 'var(--mu)', fontWeight: 400 }}> ({p.note})</span>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+  
+  // Desktop card mode (unchanged)
   return (
     <article
       ref={ref}
@@ -476,7 +572,52 @@ const Services = () => {
         {/* responsive grid override */}
         <style>{`
           @media (max-width: 960px) { .srv-cards-grid { grid-template-columns: repeat(2, 1fr); } }
-          @media (max-width: 620px) { .srv-cards-grid { grid-template-columns: 1fr; } }
+          @media (max-width: 640px) { 
+            .srv-cards-grid { 
+              grid-template-columns: 1fr;
+              gap: 0;
+            }
+          }
+          
+          /* Mobile accordion styles */
+          @media (max-width: 640px) {
+            .srv-accordion-item {
+              border-bottom: 1px solid var(--line);
+            }
+            .srv-accordion-item:first-child {
+              border-top: 1px solid var(--line);
+            }
+            .srv-accordion-header {
+              width: 100%;
+              height: 64px;
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              padding: 0 16px;
+              background: var(--bg);
+              border: none;
+              cursor: pointer;
+              transition: background 0.2s;
+              font-family: inherit;
+            }
+            .srv-accordion-header:hover {
+              background: var(--card);
+            }
+            .srv-accordion-header .srv-icon-box {
+              margin-bottom: 0;
+            }
+            .srv-accordion-body {
+              overflow: hidden;
+              transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+              padding: 0 16px;
+            }
+            .srv-accordion-body > *:first-child {
+              padding-top: 0;
+            }
+            .srv-accordion-body > *:last-child {
+              padding-bottom: 16px;
+            }
+          }
         `}</style>
 
         {/* ── How I work ── */}

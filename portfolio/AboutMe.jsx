@@ -216,6 +216,19 @@ const AboutMe = () => (
         .ab-cta-group { flex-direction: column; width: 100%; }
         .ab-btn-primary, .ab-btn-outline { justify-content: center; }
       }
+      
+      /* Mobile-only fixes (below 640px) */
+      @media (max-width: 640px) {
+        /* About photo: object-fit cover to remove black bars */
+        .ab-photo-frame img {
+          object-fit: cover !important;
+        }
+        
+        /* Approach cards: 2x2 grid */
+        .ab-steps {
+          grid-template-columns: repeat(2, 1fr) !important;
+        }
+      }
     `}</style>
 
     <div className="ab-wrap">

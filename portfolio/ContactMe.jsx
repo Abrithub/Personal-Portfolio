@@ -392,6 +392,15 @@ const ContactMe = () => {
           .ct-wrap { padding: 48px 18px 60px; }
           .ct-tiles { grid-template-columns: 1fr; }
         }
+        
+        /* Mobile-only fixes (below 640px) */
+        @media (max-width: 640px) {
+          /* Help options: 2-column grid of compact chips */
+          .ct-tiles {
+            grid-template-columns: 1fr 1fr !important;
+            gap: 8px;
+          }
+        }
 
         @keyframes spin { to { transform: rotate(360deg); } }
         .spin { animation: spin .8s linear infinite; display: inline-flex; }

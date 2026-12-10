@@ -75,6 +75,36 @@ const Footer = () => {
             text-align: center;
           }
         }
+        
+        /* Mobile-only fixes (below 640px) */
+        @media (max-width: 640px) {
+          footer > div > div {
+            flex-direction: column !important;
+            align-items: center !important;
+            text-align: center !important;
+            gap: 12px !important;
+          }
+          
+          /* Stack: logo, then role+location (no dangling dots), then social, then copyright */
+          footer > div > div > div:nth-child(2) {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+          }
+          
+          /* Hide middle dots that cause dangling */
+          footer > div > div > div:nth-child(2) > span:nth-child(2),
+          footer > div > div > div:nth-child(2) > span:nth-child(4) {
+            display: none;
+          }
+          
+          /* Copyright + social section */
+          footer > div > div > div:last-child {
+            flex-direction: column-reverse !important;
+            gap: 12px !important;
+          }
+        }
       `}</style>
     </footer>
   );

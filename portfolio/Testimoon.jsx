@@ -54,10 +54,26 @@ const TABS = [
 const Testimoon = () => {
   const [activeTab, setActiveTab] = useState('all');
   const [hovered,   setHovered]   = useState(null);
+  const [showAll,   setShowAll]   = useState(false);
+  const [isMobile,  setIsMobile]  = useState(false);
+
+  React.useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.matchMedia('(max-width: 640px)').matches);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const filtered = activeTab === 'all'
     ? STACK
     : STACK.filter(s => s.category === activeTab);
+
+  // On mobile with 'All' selected, show first 9 unless "Show all" clicked
+  const displayedSkills = (isMobile && activeTab === 'all' && !showAll)
+    ? filtered.slice(0, 9)
+    : filtered;
 
   return (
     <section
@@ -185,6 +201,42 @@ const Testimoon = () => {
           .ts-wrap { padding: 48px 18px 60px; }
           .ts-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
         }
+        
+        /* Mobile-only fixes (below 640px) */
+        @media (max-width: 640px) {
+          /* Hide the category list (Frontend 8, Backend 8...) */
+          .ts-counts {
+            display: none !important;
+          }
+          
+          /* Show first 9 tiles with 'All' selected */
+          .ts-grid.show-limited {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+          }
+          
+          /* Show all button */
+          .ts-show-all-btn {
+            display: block;
+            width: 100%;
+            margin-top: 16px;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            color: var(--ac);
+            font-size: 13px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+          }
+          .ts-show-all-btn:hover {
+            border-color: var(--ac);
+            background: rgba(25,213,138,0.1);
+          }
+        }
       `}</style>
 
       <div className="ts-wrap">
@@ -242,7 +294,7 @@ const Testimoon = () => {
             </div>
 
             <div className="ts-grid">
-              {filtered.map(tech => (
+              {displayedSkills.map(tech => (
                 <div
                   key={tech.id}
                   className="ts-card"
@@ -259,6 +311,16 @@ const Testimoon = () => {
                 </div>
               ))}
             </div>
+
+            {/* Show all button for mobile */}
+            {isMobile && activeTab === 'all' && !showAll && filtered.length > 9 && (
+              <button
+                className="ts-show-all-btn"
+                onClick={() => setShowAll(true)}
+              >
+                Show all ({filtered.length} skills)
+              </button>
+            )}
           </div>
 
         </div>

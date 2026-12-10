@@ -158,7 +158,7 @@ const Hero = () => (
             I turn business ideas into practical, reliable software solutions for companies and NGOs.
           </p>
 
-          <div style={{ display: 'flex', gap: '12px', marginBottom: '24px', flexWrap: 'wrap' }}>
+          <div className="hero-cta-buttons" style={{ display: 'flex', gap: '12px', marginBottom: '24px', flexWrap: 'wrap' }}>
             <a href='#projects' style={{
               background: 'var(--ac)', color: 'var(--onac)', borderRadius: '999px',
               padding: '10px 22px', fontSize: '13px', fontWeight: '600',
@@ -177,7 +177,7 @@ const Hero = () => (
             </a>
           </div>
 
-          <div style={{ display: 'flex', gap: '16px', fontSize: '12px', flexWrap: 'wrap' }}>
+          <div className="hero-social-links" style={{ display: 'flex', gap: '16px', fontSize: '12px', flexWrap: 'wrap' }}>
             {[
               { href: 'https://github.com/Abrithub',                            icon: <FaGithub size={13} />,   label: 'GitHub'   },
               { href: 'https://www.linkedin.com/in/abraham-berhanu-7b4a883158', icon: <FaLinkedin size={13} />, label: 'LinkedIn' },
@@ -470,6 +470,42 @@ const Hero = () => (
           max-width: 540px;
         }
       }
+      
+      /* Mobile-only fixes (below 640px) */
+      @media (max-width: 640px) {
+        /* Hide code overlay and script text */
+        .hero-photo-col > div[aria-hidden="true"] {
+          display: none !important;
+        }
+        
+        /* Full-width stacked buttons */
+        .hero-cta-buttons {
+          flex-direction: column !important;
+          width: 100%;
+        }
+        .hero-cta-buttons > a {
+          width: 100%;
+          justify-content: center;
+          padding: 14px 22px !important;
+          font-size: 14px !important;
+        }
+        
+        /* Social links: icons only, centered row */
+        .hero-social-links {
+          justify-content: center;
+          gap: 24px !important;
+        }
+        .social-link {
+          font-size: 0 !important;
+          gap: 0 !important;
+        }
+        .social-link svg {
+          font-size: 20px !important;
+          width: 20px !important;
+          height: 20px !important;
+        }
+      }
+      
       @media (max-width: 540px) {
         .hero-portrait-img { height: 240px !important; }
         .hero-photo-col    { height: 240px !important; }
